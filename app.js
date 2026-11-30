@@ -17,7 +17,7 @@
       button.classList.toggle('active', active);
       button.setAttribute('aria-pressed', String(active));
     });
-    cards.forEach(card => { card.hidden = category !== 'all' && card.dataset.category !== category; });
+    cards.forEach(card => { const categories = (card.dataset.category || '').split(/\s+/); card.hidden = category === 'client' ? card.dataset.audience !== 'client' : category !== 'all' && !categories.includes(category); });
     const count = cards.filter(card => !card.hidden).length;
     query('#project-count').textContent = `${count} ${count === 1 ? 'item' : 'itens'}`;
   }
@@ -115,6 +115,20 @@
     menu.setAttribute('aria-expanded', String(open));
   });
   navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+
+  const sectionLinks = [...navigation.querySelectorAll('a[href^="#"]')];
+  const sections = sectionLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window && sections.length) {
+    const sectionObserver = new IntersectionObserver(entries => {
+      const current = entries.filter(entry => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (!current) return;
+      sectionLinks.forEach(link => {
+        if (link.hash === '#' + current.target.id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }, { rootMargin: '-12% 0px -72% 0px', threshold: 0 });
+    sections.forEach(section => sectionObserver.observe(section));
+  }
   document.addEventListener('click', event => {
     if (!navigation.contains(event.target) && !menu.contains(event.target)) closeMenu();
   });
