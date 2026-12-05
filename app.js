@@ -1,3 +1,5 @@
+const renumber = [['python-project','02','TRANSFORMAR'],['flow-code-project','03','MAPEAR'],['voa-mundo-project','04','DESENVOLVER'],['formacao','05','EXPLORAR'],['papo-de-lider','06','INSPIRAR']];
+renumber.forEach(([id,num,label]) => { const card=document.getElementById(id); const top=card?.querySelector('.panel-top span'); const index=card?.querySelector('.index'); if(top && id!=='formacao') top.textContent=`PROJETO ${num}`; if(index) index.textContent=`/${num}`; const stop=document.querySelector(`[data-journey="${id}"]`); if(stop){ const small=stop.querySelector('small'); if(small) small.textContent=`${num} / ${label}`; } });
 document.querySelector('#project-count')?.replaceChildren(document.createTextNode('6 itens'));
 document.querySelector('.rail-top span')?.replaceChildren(document.createTextNode('06 PROJETOS'));
 /* Remove o estudo de caso do marketplace do portfólio público. */
