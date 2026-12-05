@@ -76,3 +76,9 @@ body:after{opacity:.28;background:radial-gradient(ellipse at 15% 8%,#6d29bd55,tr
 /* Remove a moldura circular do mascote sem perder o fundo interativo. */
 .hero-visual{border-radius:16px !important}
 .hero-visual .orbit,.hero-visual .orbit-one,.hero-visual .orbit-two{display:none !important}
+
+
+/* Compacta a trilha de projetos. */
+.journey-rail{height:650px !important;min-height:650px !important}
+.journey-position-1{top:8%}.journey-position-2{top:23%}.journey-position-3{top:38%}.journey-position-4{top:53%}.journey-position-5{top:68%}.journey-position-6{top:83%}
+@media(max-width:760px){.journey-rail{height:470px !important;min-height:470px !important}.journey-position-1{top:5%}.journey-position-2{top:20%}.journey-position-3{top:35%}.journey-position-4{top:50%}.journey-position-5{top:65%}.journey-position-6{top:80%}}
