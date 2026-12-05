@@ -1,3 +1,5 @@
+document.querySelector('#project-count')?.replaceChildren(document.createTextNode('6 itens'));
+document.querySelector('.rail-top span')?.replaceChildren(document.createTextNode('06 PROJETOS'));
 /* Remove o estudo de caso do marketplace do portfólio público. */
 document.getElementById('marketplace-project')?.remove();
 document.querySelector('[data-journey="marketplace-project"]')?.remove();
