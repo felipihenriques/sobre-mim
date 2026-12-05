@@ -1,3 +1,6 @@
+/* Remove o estudo de caso do marketplace do portfólio público. */
+document.getElementById('marketplace-project')?.remove();
+document.querySelector('[data-journey="marketplace-project"]')?.remove();
 /* Content navigation, project filters and accessible search. */
 (() => {
   'use strict';
